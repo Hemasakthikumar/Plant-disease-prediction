@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Details - PlantGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    {% if record %}
+    <div class="row">
+        <!-- Image & Basic Info -->
+        <div class="col-lg-4 mb-4">
+            <div class="card-gradient p-4 text-center">
+                <img src="{{ record.image }}" class="img-fluid rounded-4 mb-3" alt="Uploaded Leaf">
+                <h3 class="gradient-text">{{ record.disease }}</h3>
+                <h5 class="text-muted">Confidence: {{ record.confidence }}%</h5>
+                <p class="text-muted small">{{ record.date }}</p>
+            </div>
+        </div>
+
+        <!-- Treatment Info -->
+        <div class="col-lg-8">
+            <div class="card-gradient p-4">
+                <h4 class="mb-4">Treatment Recommendations</h4>
+                
+                {% if record.treatment %}
+                    {% set english_part = record.treatment.split('Tamil:')[0] if 'Tamil:' in record.treatment else record.treatment %}
+                    {% set tamil_part = record.treatment.split('Tamil:')[1] if 'Tamil:' in record.treatment else None %}
+                    
+                    <!-- English Section -->
+                    <div class="mb-4">
+                        <h5><i class="fas fa-language me-2"></i>English</h5>
+                        <div class="p-3 bg-light rounded">
+                            {{ english_part
+                                | replace('Home Remedy:', '<strong>Home Remedy:</strong>')
+                                | replace('Chemical Treatment:', '<strong>Chemical Treatment:</strong>')
+                                | replace('Nearby Shop Recommendation (Tamil Nadu India):', '<strong>Nearby Shop Recommendation (Tamil Nadu India):</strong>')
+                                | replace('\n', '<br>')
+                                | safe
+                            }}
+                        </div>
+                    </div>
+
+                    <!-- Tamil Section (if exists) -->
+                    {% if tamil_part %}
+                    <div class="mb-4">
+                        <h5><i class="fas fa-language me-2"></i>Tamil</h5>
+                        <div class="p-3 bg-light rounded" style="font-family: 'Latha', 'Tamil', sans-serif;">
+                            {{ tamil_part
+                                | replace('வீட்டு வைத்தியம்:', '<strong>வீட்டு வைத்தியம்:</strong>')
+                                | replace('ரசாயன சிகிச்சை:', '<strong>ரசாயன சிகிச்சை:</strong>')
+                                | replace('அருகிலுள்ள வேளாண்மை கடை:', '<strong>அருகிலுள்ள வேளாண்மை கடை:</strong>')
+                                | replace('\n', '<br>')
+                                | safe
+                            }}
+                        </div>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No detailed treatment information available for this record.
+                    </div>
+                {% endif %}
+
+                <!-- Shop JSON Output -->
+                <div class="mt-5">
+                    <h5><i class="fas fa-code me-2"></i>Shop Details (JSON)</h5>
+                    <pre class="bg-dark text-light p-3 rounded" style="overflow-x: auto;">{
+    "shop": "{{ record.shop_name }}",
+    "city": "{{ record.shop_city }}",
+    "latitude": {{ record.latitude }},
+    "longitude": {{ record.longitude }}
+}</pre>
+                    <p class="text-muted small">Location data for nearby agro shop.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary me-3">
+            <i class="fas fa-arrow-left me-2"></i>Back to History
+        </a>
+        <a href="{{ url_for('predict_page') }}" class="btn btn-gradient">
+            <i class="fas fa-camera me-2"></i>New Prediction
+        </a>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-exclamation-triangle fa-4x text-warning mb-3"></i>
+        <h5>Record not found</h5>
+        <p class="text-muted">The requested prediction record does not exist.</p>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to History
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

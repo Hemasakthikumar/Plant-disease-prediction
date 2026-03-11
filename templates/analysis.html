@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis - PlantGuard{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="display-5 fw-bold mb-5">Disease <span class="gradient-text">Analysis</span></h1>
+
+    {% if disease_labels and disease_counts %}
+    <div class="row g-4">
+        <!-- Pie Chart: Disease Distribution -->
+        <div class="col-md-6">
+            <div class="card-gradient p-4">
+                <h5 class="mb-3">Disease Distribution</h5>
+                <canvas id="diseaseChart" height="250"></canvas>
+            </div>
+        </div>
+        <!-- Confidence Summary + Trend (dummy line) -->
+        <div class="col-md-6">
+            <div class="card-gradient p-4">
+                <h5 class="mb-3">Confidence Trend</h5>
+                <div class="text-center mb-3">
+                    <span class="display-4">{{ "%.1f"|format(confidence_avg) }}%</span>
+                    <p class="text-muted">Average Confidence</p>
+                </div>
+                <canvas id="confidenceChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bar Chart: Monthly Predictions -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card-gradient p-4">
+                <h5 class="mb-3">Monthly Predictions</h5>
+                <canvas id="monthlyChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Disease Distribution Pie Chart
+            const ctx1 = document.getElementById('diseaseChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'pie',
+                data: {
+                    labels: {{ disease_labels | tojson }},
+                    datasets: [{
+                        data: {{ disease_counts | tojson }},
+                        backgroundColor: [
+                            '#4facfe', '#f093fb', '#43e97b', '#fa709a',
+                            '#6c5ce7', '#00b894', '#fdcb6e', '#e17055'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            // Confidence Trend Line Chart (dummy data)
+            const ctx2 = document.getElementById('confidenceChart').getContext('2d');
+            const months = {{ monthly_labels | tojson }};
+            const avg = {{ confidence_avg }};
+            const dummyData = months.map(() => avg);
+            new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Avg Confidence (%)',
+                        data: dummyData,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Monthly Predictions Bar Chart
+            const ctx3 = document.getElementById('monthlyChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: {{ monthly_labels | tojson }},
+                    datasets: [{
+                        label: 'Number of Predictions',
+                        data: {{ monthly_counts | tojson }},
+                        backgroundColor: '#4facfe'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 1
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    {% else %}
+    <!-- No history placeholder -->
+    <div class="text-center py-5">
+        <i class="fas fa-chart-pie fa-4x text-muted mb-3"></i>
+        <h5>No data to analyse yet</h5>
+        <p class="text-muted">Start making predictions to see your statistics.</p>
+        <a href="{{ url_for('predict_page') }}" class="btn btn-gradient mt-3">
+            <i class="fas fa-camera me-2"></i>Make a Prediction
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

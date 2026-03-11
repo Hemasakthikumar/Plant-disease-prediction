@@ -1,0 +1,12 @@
+{
+  "test@gmail.com": {
+    "id": "ba1bdf54-af05-4a5b-96af-f063a42ec9da",
+    "name": "test",
+    "password": "scrypt:32768:8:1$hNGatnDBBvBeLemQ$47c99003a56316f6bc95097888ac89a6d7ae9086cf89a0b575f4af089d5cc0ee880e42db323cbfa4a652946790dbb29d444a013ea9860a2b08653d1fc153449b"
+  },
+  "22cs034@drngpit.ac.in": {
+    "id": "24c936a2-7be0-4089-800e-fa4fab210429",
+    "name": "HEMA VARSHITHA S",
+    "password": "scrypt:32768:8:1$flRUFew6Q5xZt8An$8a93ffe30bfc563d48276ec2ebf43df8afbf824c9d100e51ee13375083fd804776728728ff65aa5d3316a3a11aafbff57307accd9ecf1a7bf16dfe3a8347a1f6"
+  }
+}

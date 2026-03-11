@@ -1,0 +1,132 @@
+{
+  "ba1bdf54-af05-4a5b-96af-f063a42ec9da": [
+    {
+      "id": "4d2e990d-4731-4fcd-9194-0bab1ac2dda6",
+      "date": "2026-03-07 11:24:04",
+      "image": "static/uploads\\85515178-51db-4065-852b-232ca636e900_mite_0.png",
+      "disease": "Wheat Mite Infestation",
+      "confidence": 89.59,
+      "shop_name": "Uzhavan Agri Clinic",
+      "shop_city": "Dindigul",
+      "latitude": 10.4256897,
+      "longitude": 77.815664
+    },
+    {
+      "id": "a1d29020-150b-4c12-834f-83117eb4f84d",
+      "date": "2026-03-07 11:28:45",
+      "image": "static/uploads\\bc884211-3f3d-42f6-ab1e-70501be3685c_common_root_rot_12.png",
+      "disease": "Wheat Common Root Rot",
+      "confidence": 100.0,
+      "shop_name": "Kongu Agro Mart",
+      "shop_city": "Tiruppur",
+      "latitude": 10.7915267,
+      "longitude": 77.5325466
+    },
+    {
+      "id": "e3f36407-b903-47dd-a24f-328702dfb168",
+      "date": "2026-03-07 11:31:54",
+      "image": "static/uploads\\347e665d-e430-487e-a844-2ce09dc18328_common_root_rot_12.png",
+      "disease": "Wheat Common Root Rot",
+      "confidence": 100.0,
+      "shop_name": "Kongu Agro Mart",
+      "shop_city": "Tiruppur",
+      "latitude": 10.7915267,
+      "longitude": 77.5325466
+    },
+    {
+      "id": "249a3979-6631-4727-9443-2acaa7c8379c",
+      "date": "2026-03-07 12:14:32",
+      "image": "static/uploads\\1e43055a-935f-48f5-b0a5-7a8d70c4b8b9_BLAST1_001.jpg",
+      "disease": "Rice Blast",
+      "confidence": 99.28,
+      "shop_name": "Green Farm Inputs",
+      "shop_city": "Erode",
+      "latitude": 11.4905282,
+      "longitude": 77.3505274
+    },
+    {
+      "id": "47d93617-774b-4742-af56-a47d6b231f9a",
+      "date": "2026-03-07 12:15:16",
+      "image": "static/uploads\\74c0a40a-6fc3-4d20-b400-1f6e9af18b71_fusarium_head_blight_test_13.png",
+      "disease": "Wheat Fusarium Head Blight",
+      "confidence": 99.33,
+      "shop_name": "Farmers Agro Center",
+      "shop_city": "Madurai",
+      "latitude": 9.9261153,
+      "longitude": 78.1140983
+    },
+    {
+      "id": "871fd43c-7dc5-4430-bd82-288c18884895",
+      "date": "2026-03-08 14:35:09",
+      "image": "static/uploads\\281deedc-4580-4274-81e6-2e071a145811_brownspot_orig_009.jpg",
+      "disease": "Rice Brown Spot",
+      "confidence": 99.99,
+      "shop_name": "Sri Murugan Agro Store",
+      "shop_city": "Namakkal",
+      "latitude": 11.3033889,
+      "longitude": 78.118604
+    },
+    {
+      "id": "f0d2cf57-2279-455a-b043-59fd8459abb0",
+      "date": "2026-03-08 22:44:53",
+      "image": "static/uploads\\8f5ac51c-f78c-47b1-a0c0-fc301e89d523_brownspot_rotated_075.jpg",
+      "disease": "Rice Brown Spot",
+      "confidence": 88.25,
+      "shop_name": "MGM Agro Traders",
+      "shop_city": "Coimbatore",
+      "shop_address": "Opposite NSP Hospital, Town Hall, Coimbatore, Tamil Nadu 641001",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425
+    },
+    {
+      "id": "303d9c5c-6d46-49dd-a562-be9e0287989e",
+      "date": "2026-03-08 22:52:25",
+      "image": "static/uploads\\9eca20c5-bbff-45df-9978-2a1b2436d63c_TUNGRO1_015.jpg",
+      "disease": "Rice Tungro",
+      "confidence": 99.37,
+      "shop_name": "Balaji Agro Service",
+      "shop_city": "Coimbatore",
+      "shop_address": "NSR Road Corner, Saibaba Colony, Coimbatore, Tamil Nadu 641011",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425
+    },
+    {
+      "id": "89e325b9-720e-4d72-a506-21d2f56aa7be",
+      "date": "2026-03-08 23:20:07",
+      "image": "static/uploads\\d7400b32-432e-4513-b3e3-5868d71cf601_TUNGRO2_071.jpg",
+      "disease": "Rice Tungro",
+      "confidence": 99.92,
+      "shop_name": "Balaji Agro Service",
+      "shop_city": "Coimbatore",
+      "shop_address": "NSR Road Corner, Saibaba Colony, Coimbatore, Tamil Nadu 641011",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425
+    },
+    {
+      "id": "7ebb163b-165e-4352-9194-2f04ef303b94",
+      "date": "2026-03-09 22:40:16",
+      "image": "static/uploads\\ad03fa20-0162-4a19-a91c-4727365df9da_BLAST1_003.jpg",
+      "disease": "Rice Blast",
+      "confidence": 99.84,
+      "shop_name": "International Fertilizer Agency",
+      "shop_city": "Coimbatore",
+      "shop_address": "12, Big Bazaar Street, Town Hall, Coimbatore, Tamil Nadu 641001",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425
+    }
+  ],
+  "24c936a2-7be0-4089-800e-fa4fab210429": [
+    {
+      "id": "ac392d80-cafe-496d-b0c5-0fb55ff1dbdd",
+      "date": "2026-03-09 22:51:03",
+      "image": "static/uploads\\af4263f6-3e63-4009-a51a-c27a0083844e_BLAST1_029.jpg",
+      "disease": "Rice Blast",
+      "confidence": 96.63,
+      "shop_name": "Sri Ganesh Agro Inputs",
+      "shop_city": "Coimbatore",
+      "shop_address": "Nehru Street, Ram Nagar, Coimbatore, Tamil Nadu 641009",
+      "latitude": 11.0018115,
+      "longitude": 76.9628425
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - PlantGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="display-5 fw-bold mb-5">Welcome back, <span class="gradient-text">{{ session.get('user_name', 'User') }}</span>!</h1>
+    
+    <!-- Stats Cards (dynamic) -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card-gradient p-4">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
+                        <i class="fas fa-leaf fa-2x" style="color: #4facfe;"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">Total Predictions</h6>
+                        <h3 class="mb-0">{{ total }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-gradient p-4">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3">
+                        <i class="fas fa-check-circle fa-2x" style="color: #43e97b;"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">High Confidence (≥90%)</h6>
+                        <h3 class="mb-0">{{ accurate }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-gradient p-4">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 me-3">
+                        <i class="fas fa-store fa-2x" style="color: #f093fb;"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted mb-1">Shops Visited</h6>
+                        <h3 class="mb-0">{{ shops_visited }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card-gradient p-4">
+        <h4 class="mb-4">Recent Predictions</h4>
+        {% if recent %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Disease</th>
+                        <th>Confidence</th>
+                        <th>Shop</th>
+                        <!-- <th>Action</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent %}
+                    <tr>
+                        <td>{{ record.date }}</td>
+                        <td>{{ record.disease }}</td>
+                        <td>
+                            <span class="badge {% if record.confidence >= 90 %}bg-success{% elif record.confidence >= 70 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                                {{ record.confidence }}%
+                            </span>
+                        </td>
+                        <td>{{ record.shop_name }}</td>
+                        <!-- <td>
+                            <a href="{{ url_for('view_result', record_id=record.id) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye me-1"></i>View
+                            </a>
+                        </td> -->
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-end mt-3">
+            <a href="{{ url_for('history') }}" class="btn btn-link">View All History →</a>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-seedling fa-4x text-muted mb-3"></i>
+            <h5>No predictions yet</h5>
+            <p class="text-muted">Start by uploading a leaf image to detect diseases.</p>
+            <a href="{{ url_for('predict_page') }}" class="btn btn-gradient mt-3">
+                <i class="fas fa-camera me-2"></i>Make a Prediction
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

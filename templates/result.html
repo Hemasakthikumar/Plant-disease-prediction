@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - PlantGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Image & Basic Info -->
+        <div class="col-lg-4 mb-4">
+            <div class="card-gradient p-4 text-center">
+                <img src="{{ img_path }}" class="img-fluid rounded-4 mb-3" alt="Uploaded Leaf">
+                <h3 class="gradient-text">{{ prediction }}</h3>
+                <h5 class="text-muted">Confidence: {{ confidence }}%</h5>
+            </div>
+        </div>
+
+        <!-- Treatment & Shop Info -->
+        <div class="col-lg-8">
+            <div class="card-gradient p-4">
+                <h4 class="mb-4">Treatment Recommendations</h4>
+                
+                {% set english_part = treatment.split('Tamil:')[0] if 'Tamil:' in treatment else treatment %}
+                {% set tamil_part = treatment.split('Tamil:')[1] if 'Tamil:' in treatment else None %}
+                
+                <!-- English Section -->
+                <div class="mb-4">
+                    <h5><i class="fas fa-language me-2"></i>English</h5>
+                    <div class="p-3 bg-light rounded">
+                        {{ english_part
+                            | replace('Home Remedy:', '<strong>Home Remedy:</strong>')
+                            | replace('Chemical Treatment:', '<strong>Chemical Treatment:</strong>')
+                            | replace('Nearby Shop Recommendation (Tamil Nadu India):', '<strong>Nearby Shop Recommendation (Tamil Nadu India):</strong>')
+                            | replace('\n', '<br>')
+                            | safe
+                        }}
+                    </div>
+                </div>
+
+                <!-- Tamil Section (if exists) -->
+                {% if tamil_part %}
+                <div class="mb-4">
+                    <h5><i class="fas fa-language me-2"></i>Tamil</h5>
+                    <div class="p-3 bg-light rounded" style="font-family: 'Latha', 'Tamil', sans-serif;">
+                        {{ tamil_part
+                            | replace('வீட்டு வைத்தியம்:', '<strong>வீட்டு வைத்தியம்:</strong>')
+                            | replace('ரசாயன சிகிச்சை:', '<strong>ரசாயன சிகிச்சை:</strong>')
+                            | replace('அருகிலுள்ள வேளாண்மை கடை:', '<strong>அருகிலுள்ள வேளாண்மை கடை:</strong>')
+                            | replace('\n', '<br>')
+                            | safe
+                        }}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Recommended Shop Section -->
+                <div class="mt-5">
+                    <h5><i class="fas fa-store me-2"></i>Recommended Shop</h5>
+                    {% if shop_name != "Not Available" %}
+                        <div class="p-3 bg-light rounded">
+                            <p><strong>{{ shop_name }}</strong></p>
+                            <p class="mb-1"><i class="fas fa-city me-2"></i>{{ shop_city }}</p>
+                            <p class="mb-1"><i class="fas fa-map-marker-alt me-2"></i>{{ shop_address }}</p>
+                            {% if maps_link %}
+                                <p class="mb-0">
+                                    <i class="fas fa-map-marked-alt me-2"></i>
+                                    <a href="{{ maps_link }}" target="_blank" rel="noopener noreferrer">
+                                        View on Google Maps
+                                    </a>
+                                </p>
+                            {% elif latitude and longitude %}
+                                <p class="mb-0">
+                                    <i class="fas fa-map-marked-alt me-2"></i>
+                                    <a href="https://www.google.com/maps?q={{ latitude }},{{ longitude }}" target="_blank" rel="noopener noreferrer">
+                                        View on Google Maps (coordinates)
+                                    </a>
+                                </p>
+                            {% else %}
+                                <p class="mb-0 text-muted">Location not available</p>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="p-3 bg-light rounded text-muted">
+                            No shop recommendation available for this disease.
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Optional JSON Data (for debugging/integration) -->
+                <div class="mt-4">
+                    <details>
+                        <summary class="text-muted small">Show raw shop data (JSON)</summary>
+                        <pre class="bg-dark text-light p-3 rounded mt-2" style="overflow-x: auto;">{
+    "name": {{ shop_name | tojson }},
+    "city": {{ shop_city | tojson }},
+    "address": {{ shop_address | tojson }},
+    "latitude": {{ latitude | tojson }},
+    "longitude": {{ longitude | tojson }}
+}</pre>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('predict_page') }}" class="btn btn-gradient me-3">New Prediction</a>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">View History</a>
+    </div>
+</div>
+{% endblock %}

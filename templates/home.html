@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}AI-ENABLED MULTILINGUAL CROP DISEASE AND TREATMENT SYSTEM{% endblock %}
+
+{% block content %}
+<!-- Layer 1: Hero -->
+<section class="layer" style="background: linear-gradient(120deg, #e0f2fe 0%, #ffffff 100%);">
+    <div class="container">
+        <div class="row align-items-center min-vh-50">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    Detect Plant Diseases  <span class="gradient-text"> Wheat & Rice </span>  Instantly
+                </h1>
+                <p class="lead mb-4">Upload a leaf image and get accurate disease identification, treatment recommendations, and nearby agro shops.</p>
+                <a href="{{ url_for('predict_page') }}" class="btn btn-gradient btn-lg me-3">
+                    <i class="fas fa-camera me-2"></i>Try Now
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">Get Started</a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7h2ZfTLJCOPaaJ-deNmrKlm0Q0gpYHp1aHg&s" alt="Hero" class="img-fluid rounded-4 shadow" width="100%">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Layer 2: Features (Register, Login, Dashboard) -->
+<section class="layer">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-5">Your <span class="gradient-text">Complete Solution</span></h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card-gradient p-4 text-center h-100">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="fas fa-user-plus fa-3x" style="color: #667eea;"></i>
+                    </div>
+                    <h4>Register</h4>
+                    <p>Create your free account to save your prediction history and access personalized recommendations.</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-link">Sign Up →</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-gradient p-4 text-center h-100">
+                    <div class="rounded-circle bg-success bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="fas fa-sign-in-alt fa-3x" style="color: #43e97b;"></i>
+                    </div>
+                    <h4>Login</h4>
+                    <p>Already a member? Log in to access your dashboard and view past diagnoses.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-link">Login →</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card-gradient p-4 text-center h-100">
+                    <div class="rounded-circle bg-warning bg-opacity-10 p-3 d-inline-block mb-3">
+                        <i class="fas fa-chart-line fa-3x" style="color: #f093fb;"></i>
+                    </div>
+                    <h4>Dashboard</h4>
+                    <p>View your activity, statistics, and manage your profile all in one place.</p>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-link">Explore →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Layer 3: How It Works -->
+<section class="layer">
+    <div class="container">
+        <h2 class="text-center display-6 fw-bold mb-5">How It <span class="gradient-text">Works</span></h2>
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <div class="step-circle mx-auto mb-3">1</div>
+                <h5>Upload Image</h5>
+                <p>Take a photo of the affected leaf and upload it.</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle mx-auto mb-3">2</div>
+                <h5>AI Analysis</h5>
+                <p>Our model identifies the disease with high accuracy.</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle mx-auto mb-3">3</div>
+                <h5>Get Remedies</h5>
+                <p>Receive home remedies and chemical treatments.</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-circle mx-auto mb-3">4</div>
+                <h5>Shop Locator</h5>
+                <p>Find nearby agro shops with required products.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<style>
+    .step-circle {
+        width: 60px;
+        height: 60px;
+        background: var(--gradient-3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+    }
+</style>
+{% endblock %}

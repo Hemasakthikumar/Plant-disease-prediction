@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History - PlantGuard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="display-5 fw-bold mb-5">Your <span class="gradient-text">History</span></h1>
+
+    <div class="card-gradient p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Image</th>
+                        <th>Disease</th>
+                        <th>Confidence</th>
+                        <th>Shop</th>
+                        <!-- <th>Action</th> -->
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in history %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ record.date }}</td>
+                        <td><img src="{{ record.image }}" width="50" height="50" class="rounded" alt="Leaf"></td>
+                        <td>{{ record.disease }}</td>
+                        <td><span class="badge bg-success">{{ record.confidence }}%</span></td>
+                        <td>{{ record.shop_name }}</td>
+                       <!--  <td>
+                            <a href="{{ url_for('view_result', record_id=record.id) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye me-1"></i>View
+                            </a>
+                        </td> -->
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">No predictions yet. <a href="{{ url_for('predict_page') }}">Make your first prediction</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

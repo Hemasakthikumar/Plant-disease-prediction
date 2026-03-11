@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Crop Disease AI Assistant</title>
+</head>
+
+<body>
+
+<h2>🌾 Crop Disease Assistant</h2>
+
+<form method="POST">
+
+<input type="text" name="query" placeholder="Enter disease name or question">
+
+<button type="submit">Get Treatment</button>
+
+</form>
+
+<br>
+
+{% if result %}
+
+{% if result.error %}
+
+<p>{{result.error}}</p>
+
+{% else %}
+
+<h3>Disease: {{result.disease}}</h3>
+
+<pre>{{result.treatment}}</pre>
+
+<h4>Agro Shop</h4>
+
+<p>{{result.shop}} - {{result.city}}</p>
+
+<p>Location: {{result.coords}}</p>
+
+{% endif %}
+
+{% endif %}
+
+</body>
+</html>
